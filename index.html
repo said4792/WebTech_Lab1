@@ -3,30 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lab 1 - Настройка окружения</title>
+    <title>Lab 2 - CSS и JS</title>
+    <!-- Подключение файла стилей -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header>
-        <h1>Управление задачами (MERN Stack)</h1>
-    </header>
+    <main class="app-container">
+        <header>
+            <h1>Управление задачами</h1>
+        </header>
 
-    <main>
-        <section id="input-area">
+        <section id="input-area" class="input-group">
             <input type="text" id="task-name" placeholder="Наименование задачи...">
-            <button type="button">Добавить</button>
+            <!-- Добавлен id для кнопки -->
+            <button type="button" id="add-btn">Добавить</button>
         </section>
 
         <hr>
 
         <section id="list-area">
             <h2>Список текущих дел:</h2>
-            <ol>
-            <li>Установка и настройка Visual Studio Code</li>
-            <li>Инициализация репозитория Git</li>
-            <li>Настройка расширения Live Server</li>
+            <!-- Добавлен id для контейнера списка -->
+            <ol id="tasks-container">
+                <li class="task-item">Установка и настройка Visual Studio Code</li>
+                <li class="task-item">Инициализация репозитория Git</li>
+                <li class="task-item">Настройка расширения Live Server</li>
             </ol>
         </section>
     </main>
+
+    <!-- Подключение файла скриптов -->
+    <script src="script.js"></script>
 </body>
 </html>

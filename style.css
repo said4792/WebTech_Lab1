@@ -1,43 +1,91 @@
+/* Базовые настройки для всей страницы */
 body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f7f6;
+    display: flex;
+    justify-content: center;
+    padding-top: 50px;
     margin: 0;
-    font-family: Arial, sans-serif;
-    background-color: #f4f6f9;
 }
 
-header {
-    background-color: #2c3e50;
-    color: white;
-    padding: 20px;
+/* Контейнер приложения */
+.app-container {
+    background-color: #ffffff;
+    width: 90%;
+    max-width: 500px;
+    padding: 20px 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    font-size: 24px;
+    color: #333;
     text-align: center;
 }
 
-main {
-    padding: 20px;
-}
-
-#input-area {
+/* Flexbox для поля ввода и кнопки */
+.input-group {
+    display: flex;
+    gap: 10px;
     margin-bottom: 20px;
 }
 
-input {
-    padding: 8px;
-    width: 250px;
+#task-name {
+    flex-grow: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
 }
 
-button {
-    padding: 8px 12px;
-    background-color: #3498db;
+#add-btn {
+    padding: 10px 20px;
+    background-color: #28a745;
     color: white;
     border: none;
+    border-radius: 5px;
     cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s;
 }
 
-button:hover {
-    background-color: #2980b9;
+#add-btn:hover {
+    background-color: #218838;
 }
 
-#list-area {
-    background-color: white;
-    padding: 15px;
-    border-radius: 8px;
+/* Стилизация элементов списка */
+.task-item {
+    background-color: #f9f9f9;
+    padding: 12px;
+    border-left: 4px solid #007bff;
+    border-radius: 4px;
+    margin-bottom: 10px;
+}
+
+/* --- Адаптивный дизайн (Responsive Web Design) --- */
+@media (max-width: 600px) {
+    body {
+        padding-top: 20px;
+    }
+    
+    .app-container {
+        padding: 15px;
+    }
+
+    /* На узких экранах выстраиваем поле ввода и кнопку в колонку */
+    .input-group {
+        flex-direction: column;
+    }
+
+    /* Кнопка растягивается на всю доступную ширину */
+    #add-btn {
+        width: 100%;
+    }
+}
+
+#tasks-container {
+    list-style-position: inside;
+    padding-left: 0;
+    margin-left: 0;
 }
